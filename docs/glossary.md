@@ -22,6 +22,8 @@ rozmowach z Claude Code. Nowe pojęcie dopisz tutaj w tym samym PR, w którym si
 | **para USDA** (USDA pair) | Dwa warianty tego samego produktu zmierzone w USDA – bazowy i po obróbce; z bilansu suchej masy dają wydajność i wchłonięty tłuszcz grupy (S-106, `docs/data/cooking_calc.md`). |
 | **IG** – indeks glikemiczny (GI) | Jak szybko produkt podnosi glukozę we krwi względem glukozy; brak danych = `null` (S-107). |
 | **ŁG** – ładunek glikemiczny (GL) | IG × węglowodany przyswajalne w porcji / 100; liczony w kodzie (S-302). |
+| **współczynniki Atwatera** (Atwater factors) | Energia (kcal) z 1 g białka, tłuszczu i węglowodanów: ogólne 4 / 9 / 4 (alkohol 7) albo specyficzne dla produktu z USDA. Kontrola kcal a makroskładniki w raporcie jakości (S-110). |
+| **raport jakości** (quality report) | `docs/data/quality_report.md` z `make quality`: energia do przeglądu (odchylenie > 15%), braki wartości per składnik i kategoria, outliery w kategorii (S-110). |
 | **pokrycie składnika** (nutrient coverage) | Odsetek produktów, które mają wartość składnika odżywczego (`null` = brak, zero ze źródła to wartość). Raport: `docs/data/nutrient_coverage.md` (S-103). |
 | **tabela szeroka** (wide table) | Układ danych: 1 wiersz = produkt, 1 kolumna = składnik odżywczy (przeciwieństwo układu wąskiego USDA: 1 wiersz = produkt + składnik). Pośrednia `sr_wide.parquet` (S-102), docelowo CSV bazy (ADR-0001). |
 | **`fdc_id`** | Identyfikator produktu w USDA FoodData Central. |

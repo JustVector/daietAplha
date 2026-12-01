@@ -1,4 +1,4 @@
-.PHONY: install up down logs migrate run test lint format fetch-usda sr-wide nutrient-coverage product-list map-products portions cooked-variants
+.PHONY: install up down logs migrate run test lint format fetch-usda sr-wide nutrient-coverage product-list map-products portions cooked-variants quality
 
 # Instalacja zależności (uv, wszyscy członkowie workspace) i hooków pre-commit
 install:
@@ -67,3 +67,9 @@ portions:
 # wymaga mapping.csv (make map-products) i danych z make fetch-usda
 cooked-variants:
 	uv run python -X utf8 data-pipeline/cooking.py
+
+# Walidacja jakości danych (S-110): energia a makroskładniki (Atwater), braki wartości per składnik
+# i kategoria, outliery w kategorii – raport docs/data/quality_report.md;
+# wymaga mapping.csv (make map-products) i danych z make fetch-usda
+quality:
+	uv run python -X utf8 data-pipeline/quality.py
