@@ -299,3 +299,30 @@ Tagi v1:
   `vegetarian` nie z `meat`, `fish`, `seafood`; `vegan` nie z `contains_lactose`, `eggs`).
   Test na prawdziwych danych sprawdza, czy plik w repo jest aktualny – po zmianie listy produktów, mapowania
   albo `tags.yaml` uruchom `make product-tags`.
+
+## Walidacja jakości danych (S-110)
+
+```
+make quality
+```
+
+[`quality.py`](quality.py) sprawdza wartości wszystkich wariantów produktów – zmierzone z USDA i wyliczone dla
+obróbki termicznej (S-106, liczone w pamięci jak w `make cooked-variants`) – i zapisuje raport
+[`../docs/data/quality_report.md`](../docs/data/quality_report.md) (w git). Wymaga danych z `make fetch-usda`
+i `mapping/mapping.csv`.
+
+| Kontrola | Zasada |
+| --- | --- |
+| energia a makroskładniki | kcal z białka, tłuszczu, węglowodanów ogółem i alkoholu (7 kcal/g) liczone współczynnikami Atwatera; odchylenie od kcal w bazie > 15% = do przeglądu, poniżej 10 kcal próg bezwzględny 1,5 kcal |
+| braki wartości | liczba wariantów bez wartości (`null`) per składnik i per kategoria; warianty bez żadnych wartości z powodem (brak rekordu USDA, powód z S-106) |
+| outliery w kategorii | zmodyfikowany z-score (mediana i MAD) > 3,5 w grupie kategoria × wariant obróbki (od 5 wariantów) dla energii, białka, tłuszczu i węglowodanów; MAD nie mniejszy niż 20 kcal / 2 g; wynik informacyjny |
+
+- **Współczynniki Atwatera**: specyficzne dla produktu z USDA SR Legacy (`food_calorie_conversion_factor.csv`
+  przez `food_nutrient_conversion_factor.csv`) – tymi USDA liczy energię; wariant wyliczony bierze współczynniki
+  swojego wariantu bazowego. Gdy USDA ich nie podaje – ogólne 4 / 9 / 4 kcal/g. Ogólne współczynniki
+  z węglowodanami „by difference” (z błonnikiem) oznaczały ok. 90 wariantów, głównie warzywa i owoce – bez
+  wartości do przeglądu (decyzja w `backlog/S-110.md`).
+- Oznaczenia to wynik raportu, nie błąd: skrypt kończy się kodem 1 tylko wtedy, gdy nie da się wczytać danych.
+- Progi i składniki kontroli – stałe na początku skryptu.
+- Po zmianie danych (`make map-products`, `make cooked-variants`, lista produktów) uruchom komendę ponownie –
+  test `tests/test_quality.py` sprawdza, czy raport w repo jest aktualny.
